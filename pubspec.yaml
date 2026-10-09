@@ -1,5 +1,5 @@
 name: fire_fighter
-description: "A new Flutter project."
+description: "Find where the battery is located in any car. Pick a make, model and year to see a marked diagram, battery count and written directions."
 
 publish_to: 'none'
 version: 0.0.1+6
