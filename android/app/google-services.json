@@ -50,11 +50,43 @@
       },
       "oauth_client": [
         {
+          "client_id": "33594735082-buh831vnphbs5s58bj46tbocsb4ah5iu.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.firefighter.comr",
+            "certificate_hash": "c6125cb7ef5406e0d7649de23ee718475f6a5d6d"
+          }
+        },
+        {
+          "client_id": "33594735082-cne8q176bv3vtc0eustehgmbe2k7hb1i.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.firefighter.comr",
+            "certificate_hash": "8ce64d5be68eef633b785a44ab81b99b570a2cb8"
+          }
+        },
+        {
+          "client_id": "33594735082-d17ivbsrpu70gbnvlb3tbi1vnepnmp1c.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.firefighter.comr",
+            "certificate_hash": "42d31783f602a8af0e61a7ac9058f4f2a3272c75"
+          }
+        },
+        {
           "client_id": "33594735082-olookmtpuau8b78skjslt8d4f7cvo17s.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.firefighter.comr",
             "certificate_hash": "387ebd0ed13f10e3f889d4d58cfa0aba76d84c74"
+          }
+        },
+        {
+          "client_id": "33594735082-qhuhhqu7c7abl2mr1ro92tc4t0e4u9iq.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.firefighter.comr",
+            "certificate_hash": "11a6b7eba6d7abe3778623e2c9131cc847608a0d"
           }
         },
         {

@@ -8,7 +8,6 @@ import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:fire_fighter/config/routes/routes.dart';
 import 'package:flutter/material.dart';
-
 import 'firebase_options.dart';
 
 void main() async {
