@@ -3,24 +3,47 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  testWidgets('battery warning must be accepted before continuing', (
+  testWidgets('battery warning is non-dismissible and requires Agree', (
     WidgetTester tester,
   ) async {
-    var accepted = false;
-
+    late BuildContext ctx;
     await tester.pumpWidget(
-      MaterialApp(home: BatterySafetyScreen(onAccepted: () => accepted = true)),
+      MaterialApp(
+        home: Builder(
+          builder: (c) {
+            ctx = c;
+            return const Scaffold(body: Text('main page'));
+          },
+        ),
+      ),
     );
+
+    showBatterySafetyDialogIfNeeded(ctx);
+    await tester.pumpAndSettle();
 
     expect(find.text('CAUTION: Vehicle Battery Safety'), findsOneWidget);
     expect(find.textContaining('electrical shock'), findsOneWidget);
-    expect(accepted, isFalse);
 
-    final okButton = find.byKey(const Key('battery-safety-ok-button'));
-    await tester.ensureVisible(okButton);
-    await tester.tap(okButton);
-    await tester.pump();
+    // Tapping outside the dialog must not dismiss it.
+    await tester.tapAt(const Offset(2, 2));
+    await tester.pumpAndSettle();
+    expect(find.text('CAUTION: Vehicle Battery Safety'), findsOneWidget);
 
-    expect(accepted, isTrue);
+    // System back must not dismiss it.
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.text('CAUTION: Vehicle Battery Safety'), findsOneWidget);
+
+    // Agree closes it.
+    final agree = find.byKey(const Key('battery-safety-ok-button'));
+    await tester.ensureVisible(agree);
+    await tester.tap(agree);
+    await tester.pumpAndSettle();
+    expect(find.text('CAUTION: Vehicle Battery Safety'), findsNothing);
+
+    // Same session: does not show again.
+    showBatterySafetyDialogIfNeeded(ctx);
+    await tester.pumpAndSettle();
+    expect(find.text('CAUTION: Vehicle Battery Safety'), findsNothing);
   });
 }

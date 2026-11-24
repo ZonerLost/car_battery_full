@@ -9,7 +9,6 @@ import '../../views/screens/bottom_nav/BottomBarNav.dart';
 import '../../views/screens/home/home.dart';
 import '../../views/screens/home/locate_battery.dart';
 import '../../views/screens/launch/splash/splash.dart';
-import '../../views/screens/launch/safety/battery_safety.dart';
 import '../../views/screens/notifications/notifications.dart';
 import '../../views/screens/profile/edit_profile.dart';
 import '../../views/screens/profile/help_center.dart';
@@ -24,7 +23,6 @@ import '../../views/screens/search_module/recent_searches.dart';
 class AppRoutes {
   // Route Names
   static const String splash = '/';
-  static const String batterySafety = '/battery-safety';
   static const String login = '/login';
   static const String signup = '/signup';
   static const String otp = '/otp';
@@ -56,8 +54,6 @@ class AppRoutes {
       // LAUNCH
       case splash:
         return MaterialPageRoute(builder: (_) => const SplashScreen());
-      case batterySafety:
-        return MaterialPageRoute(builder: (_) => const BatterySafetyScreen());
 
       // AUTH
       case login:

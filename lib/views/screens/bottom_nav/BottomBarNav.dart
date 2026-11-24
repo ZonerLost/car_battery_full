@@ -1,3 +1,4 @@
+import 'package:fire_fighter/views/screens/launch/safety/battery_safety.dart';
 import 'package:fire_fighter/views/screens/report_module/report_issue.dart';
 import 'package:fire_fighter/views/screens/search_module/recent_searches.dart';
 import 'package:flutter/material.dart';
@@ -37,6 +38,11 @@ class _BottomNavBarState extends State<BottomNavBar> {
     if (Get.arguments != null && Get.arguments is int) {
       currentIndex = Get.arguments as int;
     }
+    // Show the battery safety warning right after the main page loads
+    // (once per app session; see battery_safety.dart).
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) showBatterySafetyDialogIfNeeded(context);
+    });
   }
 
   void handleNavigation(int index) {
